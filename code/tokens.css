@@ -42,6 +42,13 @@
   --rg-tonal-line: rgba(16, 56, 29, 0.16);
   --rg-focus-halo: rgba(104, 193, 83, 0.25); /* halo de foco em campos */
 
+  /* Tema do produto (padrão: Mudas). Sobrescrito por temas.css via <html data-rg-tema="…"> */
+  --rg-tema: var(--rg-mudas);           /* marcador do item ativo, série 2 de gráfico */
+  --rg-tema-tint: var(--rg-mudas-10);   /* filtro aplicado, linha selecionada */
+  --rg-tema-ink: var(--rg-eyebrow);     /* eyebrow e texto de destaque (≥ 5,9:1) */
+  --rg-fw-500: 500;                     /* fontes com só Regular/Bold rebaixam para 400 */
+  --rg-fw-600: 600;                     /* … e sobem para 700 */
+
   --rg-creme: #fcf2eb;         /* Branco Solar — moldura da marca: sidebar, login, boas-vindas, vazios */
   --rg-creme-600: #f5eae1;     /* hover sobre creme */
   --rg-gelo: #f4f8f2;          /* verde-gelo — fundo da área de trabalho */
@@ -59,10 +66,11 @@
 
   /* Apoio — acentos e séries de gráfico, nunca fundo de página */
   --rg-azul: #419bdc;
-  --rg-laranja: #df8435;
+  --rg-laranja: #f0962d;      /* Laranja Mico Leão (Brandbook) */
   --rg-lavanda: #afa5f5;
   --rg-amarelo: #f0d23c;
-  --rg-vermelho: #c0392b;      /* reservado a estado crítico */
+  --rg-vermelho: #e23e00;      /* Vermelho Bromélia (Brandbook) — reservado a estado crítico */
+  --rg-vermelho-700: #a62e00;  /* botão destrutivo e texto crítico (branco sobre ele: 6,97:1) */
 
   /* ---------- Semântica ---------- */
   --rg-bg-page: var(--rg-gelo);          /* área de trabalho */
@@ -88,7 +96,7 @@
   /* Status: fg = texto/ícone (≥5,8:1 sobre o próprio bg, branco e creme) · bg = fundo da tag · solid = barra/marcador */
   --rg-ok-fg: #1f6b2b;      --rg-ok-bg: #eaf6e6;      --rg-ok-solid: #68c153;
   --rg-warn-fg: #7a5600;    --rg-warn-bg: #fdf5d6;    --rg-warn-solid: #f0d23c;
-  --rg-crit-fg: #a82e21;    --rg-crit-bg: #fbeae6;    --rg-crit-solid: #c0392b;
+  --rg-crit-fg: #a62e00;    --rg-crit-bg: #fce9e1;    --rg-crit-solid: #e23e00;
   --rg-info-fg: #1f5f94;    --rg-info-bg: #e8f2fa;    --rg-info-solid: #419bdc;
   --rg-neutral-fg: #4a6152; --rg-neutral-bg: #eef1ef; --rg-neutral-solid: #99afa1;
   --rg-ai-fg: #4b3fa8;      --rg-ai-bg: #efedfd;      --rg-ai-solid: #afa5f5; /* conteúdo gerado/lido por IA */
@@ -97,7 +105,7 @@
   --rg-chart-1: #003714;
   --rg-chart-2: #68c153;
   --rg-chart-3: #419bdc;
-  --rg-chart-4: #df8435;
+  --rg-chart-4: #f0962d;
   --rg-chart-5: #afa5f5;
   --rg-chart-6: #f0d23c;
   --rg-chart-other: #ccd7d0;  /* "Outros" / sem categoria */
@@ -110,7 +118,7 @@
   --rg-font-brand: 'Sharp Grotesk PE', var(--rg-font-ui); /* só login/peças de marca */
 
   /* ---------- Forma ---------- */
-  --rg-radius-container: 16px; /* painel, KPI, raia, drawer, modal */
+  --rg-radius-container: 16px; /* painel, KPI, raia, drawer, modal (forma contida: 8px) */
   --rg-radius-card: 14px;      /* card dentro de raia, toast, popover */
   --rg-radius-control: 12px;   /* campos, selects, item da sidebar, menus */
   --rg-radius-inner: 10px;     /* bloco rebaixado dentro de card */
@@ -160,7 +168,7 @@
     --accent: 100 24% 95%;             /* hover de itens de menu/listas */
     --accent-foreground: 144 15% 13%;
 
-    --destructive: 6 63% 46%;          /* #C0392B */
+    --destructive: 17 100% 33%;        /* #A62E00 (Bromélia escura; branco 6,97:1) */
     --destructive-foreground: 0 0% 100%;
 
     --border: 144 9% 90%;              /* fio ≈ rgba(16,56,29,.12) sobre branco */
@@ -181,7 +189,7 @@
     --chart-1: 142 100% 11%;
     --chart-2: 109 47% 54%;
     --chart-3: 205 69% 56%;
-    --chart-4: 28 73% 54%;
+    --chart-4: 32 87% 56%;
     --chart-5: 248 80% 80%;
   }
 

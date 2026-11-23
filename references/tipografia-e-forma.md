@@ -3,7 +3,7 @@
 
 ### 3.3 Tipografia
 
-**Fonte de interface: Figtree** (Google Fonts, pesos 400 · 500 · 600 · 700), fallback `system-ui, -apple-system, 'Segoe UI', sans-serif`.
+**Fonte de interface: a do tema do produto** — Figtree por padrão (Google Fonts, pesos 400 · 500 · 600 · 700); o tema pode trocar para Wix Madefor Display ou Arial, que só têm Regular e Bold (ver `temas.md` §3.5). Em código, use sempre `font-medium`/`font-semibold`: com essas fontes eles viram 400/700 automaticamente, fallback `system-ui, -apple-system, 'Segoe UI', sans-serif`.
 
 Uma família só na interface. Hierarquia vem de peso e tamanho, não de troca de fonte. **Sharp Grotesk PE não entra na interface**: fica para peças de marketing, apresentações e, no máximo, um título de boas-vindas na tela de login.
 
@@ -33,7 +33,7 @@ Uma família só na interface. Hierarquia vem de peso e tamanho, não de troca d
 
 ### 3.5 Forma e profundidade
 
-Raios concêntricos: o elemento de dentro usa o raio do de fora menos o espaço entre eles (aprox.), para as curvas "conversarem".
+Raios concêntricos: o elemento de dentro usa o raio do de fora menos o espaço entre eles (aprox.), para as curvas "conversarem". Os valores abaixo são da forma **arredondada** (padrão); a forma **contida** do tema usa 8 · 8 · 6 · 6px (`temas.md` §3.4). Use sempre as classes (`rounded-2xl`, `rounded-card`, `rounded-xl`, `rounded-lg`), nunca o valor em px.
 
 | Elemento | Raio | Classe |
 |---|---|---|

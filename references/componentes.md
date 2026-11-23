@@ -13,7 +13,7 @@ Base: shadcn/ui em `src/components/ui/`. As regras abaixo são como configurá-l
 | `tonal` | Fundo `#C4E0B9`, fio `rgba(16,56,29,.16)`, texto `rg-mata`, `shadow-sm`; hover `#B3D6A5` | Ação frequente ao lado da primária (Exportar, Validar). Um toque de verde, não uma massa |
 | `outline` (secundária) | Fundo branco, fio `rg-hairline`, texto `rg-ink`, `shadow-sm`; hover fundo `rg-hover` e fio `rg-control` | Ações secundárias neutras |
 | `ghost` | Texto `rg-ink`; hover fundo `rg-sunken` | Ações terciárias, barras de ferramenta |
-| `destructive` | Fundo `rg-vermelho`, texto branco | Só dentro da confirmação de exclusão |
+| `destructive` | Fundo `rg-vermelho-700` (`#A62E00`), texto branco | Só dentro da confirmação de exclusão |
 | `bright` (opcional) | Fundo `rg-mudas`, texto `rg-mata`; hover `rg-mudas-700` | Uma ação de destaque sobre fundo escuro (login, sidebar) |
 
 - Forma pílula (`rounded-full`), 14px SemiBold, padding horizontal 16–20px. Pressionar: `scale(.98)`.
@@ -162,8 +162,8 @@ Login é a primeira impressão da marca: **não use formulário solto no meio de
 
 - **Desktop (≥ 1024px):** duas colunas iguais. Esquerda = imagem; direita = formulário em fundo `rg-creme`, coluna de no máximo 384px centralizada.
 - **Mobile/tablet (< 1024px):** a imagem some; fica o formulário com o logotipo verde em cima.
-- **Imagem:** só fotos aprovadas pela Comunicação e Marketing (biblioteca a ser definida por eles; até lá, peça a imagem à pessoa). Verde saturado, luz quente, nunca P&B. `object-fit: cover`, `alt=""` (decorativa), `loading="lazy"`: o formulário aparece antes da foto. **Nunca** foto de banco de imagens, imagem gerada por IA nem ilustração genérica.
-- **Sem imagem aprovada:** a metade esquerda fica em **Verde Mata chapado** com o logotipo off-white e a frase — já é uma tela de marca completa. Não deixe a metade vazia nem centralize o formulário sozinho.
+- **Imagem:** só fotos das coleções do Imaz listadas em `temas.md` §4 (de preferência *Beauty Shots*); peça o arquivo à pessoa. Verde saturado, luz quente, nunca P&B. `object-fit: cover`, `alt=""` (decorativa), `loading="lazy"`: o formulário aparece antes da foto. **Nunca** foto de banco de imagens, imagem gerada por IA nem ilustração genérica.
+- **Sem foto escolhida:** a metade esquerda fica em Verde Mata com o **padrão da espécie do produto** (tom sobre tom, `especie` no `LoginSplit`), o logotipo off-white e a frase — já é uma tela de marca completa. Não deixe a metade vazia nem centralize o formulário sozinho.
 - **Sobre a foto:** logotipo off-white (32px de altura) e, opcional, **uma frase curta da marca** (até 8 palavras, 24px SemiBold, creme) no canto inferior esquerdo, com proteção `linear-gradient(to top, rgba(0,37,13,.72), transparent 55%)` só embaixo. Nada de caixa sólida atrás do texto.
 - **Formulário:** eyebrow com o nome do produto, título "Entrar" (24px Bold), botão "Entrar com a conta Microsoft da re.green" quando houver SSO (é o caminho principal), divisor "ou com e-mail", campos com rótulo acima, "Esqueci a senha" como link discreto, botão primário de largura total, uma linha de rodapé sobre acesso restrito.
 - **Erros** em tag `crit` acima do botão, dizendo o que fazer ("E-mail ou senha incorretos. Confira e tente de novo."). Nunca revele se o e-mail existe.

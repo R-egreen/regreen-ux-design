@@ -3,20 +3,25 @@
 
    <LoginSplit
      productName="Gestão de Terras"
-     image={{ src: '/brand/login.jpg', position: 'center 40%' }}   // foto aprovada pelo Marketing
+     image={{ src: '/brand/login.jpg', position: 'center 40%' }}   // foto de uma coleção do Imaz
+     especie="samambaiacu"                                         // espécie do tema do produto
      statement="Restauração em escala, com dados."
      onSubmit={async ({ email, password }) => { ... }}
      onMicrosoftLogin={() => ...}                                   // opcional (SSO)
    />
 
-   Sem `image`, o painel visual fica em Verde Mata chapado com o logotipo off-white:
+   Sem `image`, o painel fica em Verde Mata com o padrão da espécie do produto (`especie`) e o logotipo off-white:
    nunca use foto de banco de imagens nem imagem gerada por IA no lugar da foto oficial. */
 import { useState, type FormEvent } from 'react'
 import { Logo } from './Logo'
+import { ESPECIES, type Especie } from './especies'
 
 type LoginSplitProps = {
   productName: string
+  /** Foto aprovada (coleções do Imaz, ver references/temas.md). Sem foto, entra o padrão da espécie. */
   image?: { src: string; position?: string }
+  /** Espécie do tema do produto: vira textura tom sobre tom no painel quando não há foto. */
+  especie?: Especie
   statement?: string
   onSubmit: (data: { email: string; password: string }) => Promise<void> | void
   onForgotPassword?: () => void
@@ -27,6 +32,7 @@ type LoginSplitProps = {
 export function LoginSplit({
   productName,
   image,
+  especie = 'samambaiacu',
   statement,
   onSubmit,
   onForgotPassword,
@@ -53,6 +59,22 @@ export function LoginSplit({
         className="relative hidden overflow-hidden bg-rg-mata lg:block"
         aria-hidden={image ? undefined : true}
       >
+        {!image && (
+          /* Padrão da espécie: módulo repetido em Verde Mata 700 sobre Verde Mata (tom sobre tom) */
+          <div
+            aria-hidden
+            className="absolute inset-0"
+            style={{
+              background: 'var(--rg-mata-700)',
+              WebkitMaskImage: `url(${ESPECIES[especie].svg})`,
+              maskImage: `url(${ESPECIES[especie].svg})`,
+              WebkitMaskRepeat: 'space',
+              maskRepeat: 'space',
+              WebkitMaskSize: '160px auto',
+              maskSize: '160px auto',
+            }}
+          />
+        )}
         {image && (
           <img
             src={image.src}

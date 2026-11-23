@@ -1,0 +1,75 @@
+/* re.green — temas por produto (v2.0). Ver references/temas.md.
+   Importe DEPOIS de tokens.css. O produto declara a receita no <html>:
+
+   <html lang="pt-BR"
+         data-rg-tema="nascente"         mudas | nascente | ipe | mico
+         data-rg-superficie="creme"      gelo | creme | branco
+         data-rg-forma="contida"         arredondada | contida
+         data-rg-fonte="wix-display"     figtree | wix-display | arial
+         data-rg-especie="samambaiacu">  pau-brasil | samambaiacu | orquidea | trepadeira | chevron
+
+   Este arquivo só muda a camada de EXPRESSÃO. Núcleo (status, contraste, escala de tipo,
+   espaçamento, comportamento, formatos) é o mesmo em todos os produtos e não tem variação. */
+
+/* Wix Madefor Display só é baixada se usada; @import precisa ficar no topo do arquivo. */
+@import url('https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@400;700&display=swap');
+
+/* ---------- Cor de tema (acento) — todas da paleta de apoio do Brandbook ----------
+   Amarelo Pau-Brasil e Vermelho Bromélia NÃO são temas: colidem com atenção e crítico. */
+:root[data-rg-tema='mudas'] {
+  --rg-tema: #68c153; --rg-tema-tint: #eaf6e6; --rg-tema-ink: #2d6a1f;
+  --rg-eyebrow: #2d6a1f; --rg-tonal: #c4e0b9; --rg-tonal-hover: #b3d6a5;
+}
+:root[data-rg-tema='nascente'] { /* Azul Nascente */
+  --rg-tema: #419bdc; --rg-tema-tint: #e8f2fa; --rg-tema-ink: #1f5f94;
+  --rg-eyebrow: #1f5f94; --rg-tonal: #c9dff3; --rg-tonal-hover: #b5d2ee;
+}
+:root[data-rg-tema='ipe'] { /* Roxo Ipê */
+  --rg-tema: #afa5f5; --rg-tema-tint: #efedfd; --rg-tema-ink: #4b3fa8;
+  --rg-eyebrow: #4b3fa8; --rg-tonal: #dad5fa; --rg-tonal-hover: #cbc4f7;
+}
+:root[data-rg-tema='mico'] { /* Laranja Mico Leão */
+  --rg-tema: #f0962d; --rg-tema-tint: #fdeedc; --rg-tema-ink: #8a4b00;
+  --rg-eyebrow: #8a4b00; --rg-tonal: #f9d9b0; --rg-tonal-hover: #f6cb94;
+}
+
+/* ---------- Superfície ----------
+   A moldura (sidebar) nunca é da mesma cor da área de trabalho. */
+:root[data-rg-superficie='gelo'] {
+  --rg-bg-page: var(--rg-gelo); --rg-bg-chrome: var(--rg-creme);
+  --background: 100 30% 96%; --sidebar-background: 25 74% 95%;
+}
+:root[data-rg-superficie='creme'] {
+  --rg-bg-page: var(--rg-creme); --rg-bg-chrome: #ffffff;
+  --background: 25 74% 95%; --sidebar-background: 0 0% 100%;
+}
+:root[data-rg-superficie='branco'] {
+  --rg-bg-page: #ffffff; --rg-bg-chrome: var(--rg-creme);
+  --background: 0 0% 100%; --sidebar-background: 25 74% 95%;
+}
+
+/* ---------- Forma ---------- */
+:root[data-rg-forma='arredondada'] {
+  --rg-radius-container: 16px; --rg-radius-card: 14px; --rg-radius-control: 12px; --rg-radius-inner: 10px;
+  --radius: 1rem;
+}
+:root[data-rg-forma='contida'] {
+  --rg-radius-container: 8px; --rg-radius-card: 8px; --rg-radius-control: 6px; --rg-radius-inner: 6px;
+  --radius: 0.5rem;
+}
+
+/* ---------- Fonte ----------
+   Arial e Wix Madefor Display: só Regular (400) e Bold (700). Medium vira Regular,
+   SemiBold vira Bold — a hierarquia continua vindo de tamanho e peso. */
+:root[data-rg-fonte='figtree'] {
+  --rg-font-ui: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --rg-fw-500: 500; --rg-fw-600: 600;
+}
+:root[data-rg-fonte='wix-display'] {
+  --rg-font-ui: 'Wix Madefor Display', 'Figtree', Arial, sans-serif;
+  --rg-fw-500: 400; --rg-fw-600: 700;
+}
+:root[data-rg-fonte='arial'] {
+  --rg-font-ui: Arial, 'Helvetica Neue', Helvetica, sans-serif;
+  --rg-fw-500: 400; --rg-fw-600: 700;
+}

@@ -59,8 +59,8 @@ Creme e verde-gelo nunca se misturam na mesma região: creme emoldura, gelo é o
 | `rg-mudas-10 / 40` | `#EAF6E6 / #C3E6BA` | Filtro aplicado, linha selecionada, fundo de tag ok, seleção de texto |
 | `rg-eyebrow` | `#2D6A1F` | Eyebrow de blocos e KPIs (6,4:1 em branco) |
 | `rg-tonal` | `#C4E0B9` (hover `#B3D6A5`) | Botão tonal, com texto `rg-mata` |
-| Apoio | `azul #419BDC · laranja #DF8435 · lavanda #AFA5F5 · amarelo #F0D23C` | Séries de gráfico e acentos pontuais |
-| `rg-vermelho` | `#C0392B` | **Reservado** a estado crítico e ação destrutiva |
+| Apoio (Brandbook) | `Azul Nascente #419BDC · Laranja Mico Leão #F0962D · Roxo Ipê #AFA5F5 · Amarelo Pau-Brasil #F0D23C` | Cor de tema do produto (exceto amarelo, ver `temas.md`), séries de gráfico |
+| `rg-vermelho` | `#E23E00` Vermelho Bromélia (tom escuro `#A62E00`) | **Reservado** a estado crítico e ação destrutiva. Texto branco só sobre o tom escuro (6,97:1); sobre `#E23E00` dá 4,27:1 e não passa |
 
 **Teste rápido:** numa captura da tela, o Verde Mata deve ocupar uma fração pequena da área. Sidebar, cabeçalho de tabela, chips e botões secundários **não** são verdes.
 
@@ -85,7 +85,7 @@ Cada status tem três tons. **fg** é texto e ícone (≥ 5,8:1 sobre o próprio
 |---|---|---|---|---|
 | `ok` | No prazo, concluído, válido | `#1F6B2B` | `#EAF6E6` | `#68C153` |
 | `warn` | Atenção, perto do limite | `#7A5600` | `#FDF5D6` | `#F0D23C` |
-| `crit` | Atrasado, erro, bloqueado | `#A82E21` | `#FBEAE6` | `#C0392B` |
+| `crit` | Atrasado, erro, bloqueado | `#A62E00` | `#FCE9E1` | `#E23E00` |
 | `info` | Informativo, em andamento | `#1F5F94` | `#E8F2FA` | `#419BDC` |
 | `neutral` | Pendente, sem dado, rascunho | `#4A6152` | `#EEF1EF` | `#99AFA1` |
 | `ai` | Gerado ou lido por IA | `#4B3FA8` | `#EFEDFD` | `#AFA5F5` |

@@ -4,7 +4,7 @@
 ## 16. Instalação em projeto Skip (React + Vite + Tailwind 3 + shadcn)
 
 1. A fonte de UI (Figtree) já é carregada pelo Google Fonts dentro de `tokens.css`. A Sharp Grotesk é licenciada e não está neste repositório; se um título de login precisar dela, peça os arquivos à Comunicação e Marketing.
-2. Copie `code/tokens.css`, `code/tailwind.preset.ts`, `code/format.ts`, `code/Logo.tsx`, `code/brand-assets.ts` e, se houver login, `code/LoginSplit.tsx` para `src/regreen/`. São todos texto: funcionam mesmo onde não dá para copiar imagens.
+2. Copie `code/tokens.css`, `code/temas.css`, `code/tailwind.preset.ts`, `code/format.ts`, `code/Logo.tsx`, `code/especies.ts`, `code/brand-assets.ts` e, se houver login, `code/LoginSplit.tsx` para `src/regreen/`. Em `src/main.css`, importe `tokens.css` e logo depois `temas.css`. Aplique a receita de `regreen.tema.json` no `<html>` de `index.html` (`data-rg-tema`, `data-rg-superficie`, `data-rg-forma`, `data-rg-fonte`, `data-rg-especie`). São todos texto: funcionam mesmo onde não dá para copiar imagens.
 3. Em `src/main.css`:
    - remova o `@import url('https://fonts.googleapis.com/...')`;
    - adicione na **primeira linha** `@import './regreen/tokens.css';`;

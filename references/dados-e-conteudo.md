@@ -77,7 +77,7 @@ Biblioteca: **Recharts** (já no template). Componente base: `ui/chart.tsx`.
 | 1 | Verde Mata | `#003714` |
 | 2 | Verde das Mudas | `#68C153` |
 | 3 | Azul | `#419BDC` |
-| 4 | Laranja | `#DF8435` |
+| 4 | Laranja Mico Leão | `#F0962D` |
 | 5 | Lavanda | `#AFA5F5` |
 | 6 | Amarelo | `#F0D23C` |
 | Outros / sem categoria | Cinza-verde | `#CCD7D0` |

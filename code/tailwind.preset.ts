@@ -21,8 +21,12 @@ const regreen: Partial<Config> = {
     extend: {
       fontFamily: {
         /* Uma família na UI: Figtree (design.md §3.3) */
-        sans: ['Figtree', 'system-ui', '-apple-system', '"Segoe UI"', 'sans-serif'],
+        sans: ['var(--rg-font-ui)'], /* Figtree por padrão; o tema pode trocar (temas.css) */
         brand: ['"Sharp Grotesk PE"', 'Figtree', 'sans-serif'], /* só login/peças de marca */
+      },
+      fontWeight: {
+        medium: 'var(--rg-fw-500)',
+        semibold: 'var(--rg-fw-600)',
       },
       colors: {
         rg: {
@@ -38,8 +42,9 @@ const regreen: Partial<Config> = {
             '05': '#F2F5F4',
           },
           mudas: { DEFAULT: '#68C153', 700: '#57A844', 40: '#C3E6BA', 10: '#EAF6E6' },
-          eyebrow: '#2D6A1F',
-          tonal: { DEFAULT: '#C4E0B9', hover: '#B3D6A5', line: 'rgba(16, 56, 29, 0.16)' },
+          eyebrow: 'var(--rg-eyebrow)',
+          tema: { DEFAULT: 'var(--rg-tema)', tint: 'var(--rg-tema-tint)', ink: 'var(--rg-tema-ink)' },
+          tonal: { DEFAULT: 'var(--rg-tonal)', hover: 'var(--rg-tonal-hover)', line: 'rgba(16, 56, 29, 0.16)' },
           creme: { DEFAULT: '#FCF2EB', 600: '#F5EAE1' },
           gelo: '#F4F8F2',
           sunken: '#EBF1E8',
@@ -51,15 +56,15 @@ const regreen: Partial<Config> = {
           muted: '#56665B',
           control: '#7F8E83',
           azul: '#419BDC',
-          laranja: '#DF8435',
+          laranja: '#F0962D',
           lavanda: '#AFA5F5',
           amarelo: '#F0D23C',
-          vermelho: '#C0392B',
+          vermelho: { DEFAULT: '#E23E00', 700: '#A62E00' },
         },
         status: {
           ok: { fg: '#1F6B2B', bg: '#EAF6E6', solid: '#68C153' },
           warn: { fg: '#7A5600', bg: '#FDF5D6', solid: '#F0D23C' },
-          crit: { fg: '#A82E21', bg: '#FBEAE6', solid: '#C0392B' },
+          crit: { fg: '#A62E00', bg: '#FCE9E1', solid: '#E23E00' },
           info: { fg: '#1F5F94', bg: '#E8F2FA', solid: '#419BDC' },
           neutral: { fg: '#4A6152', bg: '#EEF1EF', solid: '#99AFA1' },
           ai: { fg: '#4B3FA8', bg: '#EFEDFD', solid: '#AFA5F5' },
@@ -90,17 +95,17 @@ const regreen: Partial<Config> = {
           1: '#003714',
           2: '#68C153',
           3: '#419BDC',
-          4: '#DF8435',
+          4: '#F0962D',
           5: '#AFA5F5',
           6: '#F0D23C',
           other: '#CCD7D0',
         },
       },
       borderRadius: {
-        '2xl': '16px', /* painel, KPI, raia, drawer, modal */
-        card: '14px', /* card dentro de raia, toast, popover */
-        xl: '12px', /* campos, selects, item da sidebar, menus */
-        lg: '10px', /* bloco rebaixado dentro de card */
+        '2xl': 'var(--rg-radius-container)', /* painel, KPI, raia, drawer, modal (16 ou 8) */
+        card: 'var(--rg-radius-card)', /* card dentro de raia, toast, popover */
+        xl: 'var(--rg-radius-control)', /* campos, selects, item da sidebar, menus */
+        lg: 'var(--rg-radius-inner)', /* bloco rebaixado dentro de card */
         sm: '4px', /* checkbox */
       },
       boxShadow: {
