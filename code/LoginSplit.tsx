@@ -1,26 +1,32 @@
 /* re.green — tela de login meio a meio (design: references/componentes.md › Tela de login).
-   Copie para src/regreen/LoginSplit.tsx. Requer src/regreen/Logo.tsx e tokens.css.
+   Copie para src/regreen/LoginSplit.tsx. Requer src/regreen/Logo.tsx, Especie.tsx, especies.ts e tokens.css.
 
    <LoginSplit
      productName="Gestão de Terras"
-     image={{ src: '/brand/login.jpg', position: 'center 40%' }}   // foto de uma coleção do Imaz
+     variante="foto"                                               // "foto" ou "elementos" (receita › login)
+     image={{ src: '/brand/login.jpg', position: 'center 40%' }}   // foto do Imaz salva no projeto
      especie="samambaiacu"                                         // espécie do tema do produto
      statement="Restauração em escala, com dados."
      onSubmit={async ({ email, password }) => { ... }}
      onMicrosoftLogin={() => ...}                                   // opcional (SSO)
    />
 
-   Sem `image`, o painel fica em Verde Mata com o padrão da espécie do produto (`especie`) e o logotipo off-white:
-   nunca use foto de banco de imagens nem imagem gerada por IA no lugar da foto oficial. */
+   Duas variações (receita › login): `variante="elementos"` — Verde Mata com o padrão da espécie
+   tom sobre tom e um módulo grande em Verde das Mudas cortado no canto — ou `variante="foto"` —
+   foto de uma coleção do Imaz, BAIXADA para o projeto (nunca o link do Imaz, que expira em 1 h).
+   Sem `image`, "foto" cai para "elementos". Nunca foto de banco de imagens nem gerada por IA. */
 import { useState, type FormEvent } from 'react'
 import { Logo } from './Logo'
-import { ESPECIES, type Especie } from './especies'
+import { type Especie } from './especies'
+import { CantoEspecie, PadraoEspecie } from './Especie'
 
 type LoginSplitProps = {
   productName: string
-  /** Foto aprovada (coleções do Imaz, ver references/temas.md). Sem foto, entra o padrão da espécie. */
+  /** Variação do painel visual. Padrão: "foto" se houver `image`, senão "elementos". */
+  variante?: 'elementos' | 'foto'
+  /** Foto salva no projeto (ex.: /brand/login.jpg), escolhida das coleções do Imaz (references/temas.md §4). */
   image?: { src: string; position?: string }
-  /** Espécie do tema do produto: vira textura tom sobre tom no painel quando não há foto. */
+  /** Espécie do tema do produto (regreen.tema.json › especie). */
   especie?: Especie
   statement?: string
   onSubmit: (data: { email: string; password: string }) => Promise<void> | void
@@ -31,6 +37,7 @@ type LoginSplitProps = {
 
 export function LoginSplit({
   productName,
+  variante,
   image,
   especie = 'samambaiacu',
   statement,
@@ -52,30 +59,20 @@ export function LoginSplit({
     }
   }
 
+  const usarFoto = (variante ?? (image ? 'foto' : 'elementos')) === 'foto' && !!image
+
   return (
     <div className="grid min-h-screen bg-rg-creme lg:grid-cols-2">
-      {/* Metade visual: foto oficial com proteção de leitura, ou Verde Mata chapado */}
-      <aside
-        className="relative hidden overflow-hidden bg-rg-mata lg:block"
-        aria-hidden={image ? undefined : true}
-      >
-        {!image && (
-          /* Padrão da espécie: módulo repetido em Verde Mata 700 sobre Verde Mata (tom sobre tom) */
-          <div
-            aria-hidden
-            className="absolute inset-0"
-            style={{
-              background: 'var(--rg-mata-700)',
-              WebkitMaskImage: `url(${ESPECIES[especie].svg})`,
-              maskImage: `url(${ESPECIES[especie].svg})`,
-              WebkitMaskRepeat: 'space',
-              maskRepeat: 'space',
-              WebkitMaskSize: '160px auto',
-              maskSize: '160px auto',
-            }}
-          />
+      {/* Metade visual: elementos da espécie ou foto do Imaz (salva no projeto) */}
+      <aside className="relative hidden overflow-hidden bg-rg-mata lg:block" aria-hidden>
+        {!usarFoto && (
+          <>
+            {/* Padrão repetido tom sobre tom + um módulo grande em Verde das Mudas saindo pelo canto */}
+            <PadraoEspecie especie={especie} cor="var(--rg-mata-700)" tamanho={140} />
+            <CantoEspecie especie={especie} cor="var(--rg-mudas)" altura={360} canto="superior-direito" />
+          </>
         )}
-        {image && (
+        {usarFoto && image && (
           <img
             src={image.src}
             alt=""

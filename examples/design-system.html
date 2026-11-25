@@ -51,6 +51,34 @@ svg.lucide{width:16px;height:16px;stroke-width:1.75;flex:none}
 .eyebrow{font-size:12px;font-weight:var(--fw-600);text-transform:uppercase;letter-spacing:.06em;color:var(--eyebrow)}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
+/* ---------- Variações de sidebar (espelha code/temas.css) ---------- */
+:root{--sb-bg:var(--chrome);--sb-fg:var(--muted);--sb-strong:var(--ink);--sb-label:var(--muted);--sb-hover:var(--creme-600);--sb-active-bg:#FFFFFF;--sb-active-fg:var(--mata);--sb-marker:var(--tema);--sb-line:var(--hairline);--sb-focus:var(--mata);--sb-pattern:color-mix(in srgb,var(--mata) 5%,var(--sb-bg))}
+:root[data-rg-sidebar=mata]{--sb-bg:var(--mata);--sb-fg:rgba(252,242,235,.8);--sb-strong:var(--creme);--sb-label:rgba(252,242,235,.72);--sb-hover:var(--mata-700);--sb-active-bg:var(--mata-700);--sb-active-fg:#FFFFFF;--sb-marker:var(--tema);--sb-line:rgba(252,242,235,.14);--sb-focus:var(--mudas);--sb-pattern:var(--mata-700)}
+:root[data-rg-sidebar=tema-suave]{--sb-bg:var(--tema-tint);--sb-fg:var(--muted);--sb-strong:var(--ink);--sb-label:var(--tema-ink);--sb-hover:color-mix(in srgb,var(--tema) 14%,var(--tema-tint));--sb-active-bg:#FFFFFF;--sb-active-fg:var(--mata);--sb-marker:var(--tema-ink);--sb-line:rgba(16,56,29,.10);--sb-pattern:color-mix(in srgb,var(--tema) 12%,var(--tema-tint))}
+:root[data-rg-sidebar=tema-forte]{--sb-bg:var(--tema);--sb-fg:var(--mata);--sb-strong:var(--mata);--sb-label:var(--mata);--sb-hover:rgba(255,255,255,.35);--sb-active-bg:#FFFFFF;--sb-active-fg:var(--mata);--sb-marker:var(--mata);--sb-line:rgba(0,55,20,.18);--sb-pattern:color-mix(in srgb,var(--mata) 10%,var(--sb-bg))}
+:root[data-rg-sidebar=tema-forte][data-rg-tema=nascente]{--sb-bg:#6DB3E6}
+.aviso{flex-basis:100%;display:flex;align-items:flex-start;gap:8px;font-size:12px;line-height:1.4;border-radius:var(--r10);padding:8px 10px}
+.aviso[hidden]{display:none}
+.aviso.warn{background:var(--warn-bg);color:var(--warn-fg)}
+.aviso.crit{background:var(--crit-bg);color:var(--crit-fg)}
+.aviso.ok{background:var(--ok-bg);color:var(--ok-fg)}
+.aviso svg.lucide{width:14px;height:14px;margin-top:1px}
+.login-prev .corner{position:absolute;right:-60px;top:-50px;width:190px;height:220px;background:var(--mudas);-webkit-mask-image:var(--src);mask-image:var(--src);-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.login-prev .foto{position:absolute;inset:0;background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;color:rgba(252,242,235,.8);font-size:12px;text-align:center;padding:24px}
+.login-prev .foto.vazia{background-color:var(--mata-700);border:1px dashed rgba(252,242,235,.3)}
+.login-prev .scrim{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,37,13,.72),rgba(0,37,13,0) 55%)}
+.login-prev[data-var=foto] .pat,.login-prev[data-var=foto] .corner{display:none}
+.login-prev[data-var=elementos] .foto,.login-prev[data-var=elementos] .scrim{display:none}
+.logado{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
+.boas{position:relative;overflow:hidden;border-radius:var(--r16);background:#fff;border:1px solid var(--hairline-soft);box-shadow:var(--shadow-card);padding:24px;min-height:150px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px}
+.boas .band{position:absolute;inset:0 0 auto 0;height:96px;background:var(--tema-tint);overflow:hidden}
+.boas .band span{position:absolute;inset:0;background:color-mix(in srgb,var(--tema) 9%,var(--tema-tint));-webkit-mask-image:var(--src);mask-image:var(--src);-webkit-mask-size:104px auto;mask-size:104px auto;-webkit-mask-repeat:space;mask-repeat:space}
+.boas h4{position:relative;margin:0;font-size:20px;font-weight:700}
+.boas p{position:relative;color:var(--muted)}
+.vazio{border:1px dashed var(--hairline);border-radius:var(--r16);background:#fff;padding:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}
+.vazio .mod{width:56px;height:56px;background:var(--mudas);-webkit-mask:var(--src) center/contain no-repeat;mask:var(--src) center/contain no-repeat}
+.vazio p{font-size:14px;color:var(--muted);max-width:28ch}
+@media (max-width:900px){.logado{grid-template-columns:1fr}.side-esp{display:none}}
 /* ---------- Temas por produto (espelha code/temas.css) ---------- */
 :root[data-rg-tema=mudas]{--tema:#68C153;--tema-tint:#EAF6E6;--tema-ink:#2D6A1F;--eyebrow:#2D6A1F;--tonal:#C4E0B9;--tonal-hover:#B3D6A5}
 :root[data-rg-tema=nascente]{--tema:#419BDC;--tema-tint:#E8F2FA;--tema-ink:#1F5F94;--eyebrow:#1F5F94;--tonal:#C9DFF3;--tonal-hover:#B5D2EE}
@@ -101,18 +129,21 @@ svg.lucide{width:16px;height:16px;stroke-width:1.75;flex:none}
 
 /* ---------- Estrutura ---------- */
 .shell{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
-.side{position:sticky;top:0;height:100vh;background:var(--chrome);border-right:1px solid var(--hairline);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
+.side{position:sticky;top:0;height:100vh;background:var(--sb-bg);border-right:1px solid var(--sb-line);overflow:hidden;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
 .brand{display:flex;align-items:center;gap:12px;padding:20px 20px 16px}
 .brand img{height:24px;width:auto;display:block}
-.brand span{font-size:14px;font-weight:var(--fw-600);padding-left:12px;border-left:1px solid var(--hairline);line-height:1.2}
+.brand span{font-size:14px;font-weight:var(--fw-600);padding-left:12px;border-left:1px solid var(--sb-line);line-height:1.2;color:var(--sb-strong)}
 .side nav{flex:1;overflow-y:auto;padding:4px 12px 16px}
-.side nav .grp{font-size:12px;font-weight:var(--fw-600);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:12px 12px 4px}
-.side nav a{position:relative;display:flex;align-items:center;gap:12px;height:40px;padding:0 12px;border-radius:var(--r12);color:var(--muted);font-weight:var(--fw-500);text-decoration:none;transition:background 120ms var(--ease),color 120ms var(--ease)}
+.side nav .grp{font-size:12px;font-weight:var(--fw-600);text-transform:uppercase;letter-spacing:.06em;color:var(--sb-label);padding:12px 12px 4px}
+.side nav a{position:relative;display:flex;align-items:center;gap:12px;height:40px;padding:0 12px;border-radius:var(--r12);color:var(--sb-fg);font-weight:var(--fw-500);text-decoration:none;transition:background 120ms var(--ease),color 120ms var(--ease)}
 .side nav a svg.lucide{width:20px;height:20px}
-.side nav a:hover{background:var(--creme-600);color:var(--ink)}
-.side nav a[aria-current=true]{background:#fff;color:var(--mata);font-weight:var(--fw-600);box-shadow:var(--shadow-card)}
-.side nav a[aria-current=true]::before{content:'';position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:0 3px 3px 0;background:var(--tema)}
-.side .ver{padding:12px 24px 20px;font-size:12px;color:var(--muted);border-top:1px solid var(--hairline)}
+.side nav a:hover{background:var(--sb-hover);color:var(--sb-strong)}
+.side nav a[aria-current=true]{background:var(--sb-active-bg);color:var(--sb-active-fg);font-weight:var(--fw-600);box-shadow:var(--shadow-card)}
+.side nav a[aria-current=true]::before{content:'';position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:0 3px 3px 0;background:var(--sb-marker)}
+.side .ver{position:relative;padding:12px 24px 20px;font-size:12px;color:var(--sb-label);border-top:1px solid var(--sb-line)}
+.side nav,.side .brand{position:relative;z-index:1}
+.side-esp{position:absolute;right:-56px;bottom:-40px;width:220px;height:260px;background:var(--sb-pattern);-webkit-mask-image:var(--src);mask-image:var(--src);-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;pointer-events:none}
+.side :focus-visible{outline-color:var(--sb-focus)}
 
 main{min-width:0;padding-block:32px 64px;padding-left:max(32px,env(safe-area-inset-left,0px));padding-right:max(32px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:56px}
@@ -336,7 +367,8 @@ button.kpi:hover{box-shadow:var(--shadow-raised);transform:translateY(-1px)}
 <body>
 <div class="shell">
   <aside class="side" aria-label="Seções do guia">
-    <div class="brand"><img src="../assets/logo/regreen-logo-verde.svg" alt="re.green"><span>Design system</span></div>
+    <span class="side-esp" id="sideEsp" aria-hidden="true"></span>
+    <div class="brand"><img id="sideLogo" src="../assets/logo/regreen-logo-verde.svg" alt="re.green"><span>Design system</span></div>
     <nav id="toc">
       <div class="grp">Fundamentos</div>
       <a href="#principios"><i data-lucide="compass"></i>Princípios</a>
@@ -355,7 +387,7 @@ button.kpi:hover{box-shadow:var(--shadow-raised);transform:translateY(-1px)}
       <a href="#icones"><i data-lucide="shapes"></i>Ícones</a>
       <a href="#nao-faca"><i data-lucide="ban"></i>Não faça</a>
     </nav>
-    <div class="ver">skill regreen-design v2.0 · 23/11/2026</div>
+    <div class="ver">skill regreen-design v2.1 · 25/11/2026</div>
   </aside>
 
   <main>
@@ -365,9 +397,11 @@ button.kpi:hover{box-shadow:var(--shadow-raised);transform:translateY(-1px)}
       <label for="tEspecie">Espécie<select id="tEspecie" data-axis="especie"><option value="samambaiacu">Samambaiaçu</option><option value="pau-brasil">Pau-brasil</option><option value="orquidea">Orquídea</option><option value="trepadeira">Trepadeiras</option><option value="chevron">Folha em chevron</option></select></label>
       <label for="tTema">Cor de tema<select id="tTema" data-axis="tema"><option value="mudas">Verde das Mudas</option><option value="nascente">Azul Nascente</option><option value="ipe">Roxo Ipê</option><option value="mico">Laranja Mico Leão</option></select></label>
       <label for="tSuperficie">Superfície<select id="tSuperficie" data-axis="superficie"><option value="gelo">Verde-gelo</option><option value="creme">Creme</option><option value="branco">Branco</option></select></label>
+      <label for="tSidebar">Sidebar<select id="tSidebar" data-axis="sidebar"><option value="clara">Clara</option><option value="mata">Verde Mata</option><option value="tema-suave">Cor do tema suave</option><option value="tema-forte">Cor do tema forte</option></select></label>
       <label for="tForma">Forma<select id="tForma" data-axis="forma"><option value="arredondada">Arredondada</option><option value="contida">Contida</option></select></label>
       <label for="tFonte">Fonte<select id="tFonte" data-axis="fonte"><option value="figtree">Figtree</option><option value="wix-display">Wix Madefor Display</option><option value="arial">Arial</option></select></label>
       <button class="btn btn-ghost btn-sm reset" id="tReset" type="button">Restaurar padrão</button>
+      <p class="aviso" id="tAviso" role="status" aria-live="polite" hidden></p>
     </div>
 
     <!-- Princípios -->
@@ -398,17 +432,26 @@ button.kpi:hover{box-shadow:var(--shadow-raised);transform:translateY(-1px)}
       <div class="grid2">
         <div class="panel">
           <h3>Login do produto</h3>
-          <div class="login-prev" id="loginPrev">
-            <div class="vis"><span class="pat" id="loginPat"></span><img id="logoOff" src="../assets/logo/regreen-logo-offwhite.svg" alt="re.green" style="height:28px;width:auto;align-self:flex-start"><p>Restauração em escala, com dados.</p></div>
+          <div class="row" style="margin-bottom:4px"><div class="seg" role="group" aria-label="Variação do login" data-seg><span class="thumb" aria-hidden="true"></span><button type="button" data-login="elementos" aria-pressed="true">Com elementos</button><button type="button" data-login="foto" aria-pressed="false">Com foto</button></div></div>
+          <div class="login-prev" id="loginPrev" data-var="elementos">
+            <div class="vis"><span class="pat" id="loginPat"></span><span class="corner" id="loginCorner"></span><span class="foto" id="loginFoto"></span><span class="scrim"></span><img id="logoOff" src="../assets/logo/regreen-logo-offwhite.svg" alt="re.green" style="height:28px;width:auto;align-self:flex-start"><p>Restauração em escala, com dados.</p></div>
             <div class="form"><span class="eyebrow">Produto exemplo</span><strong style="font-size:20px;font-weight:700">Entrar</strong><span class="fake"></span><span class="fake"></span><button class="btn btn-primary" type="button">Entrar</button></div>
           </div>
-          <p class="note">Sem foto, o painel usa o padrão da espécie tom sobre tom. Com foto, ela vem de uma coleção do Imaz (temas.md §4).</p>
+          <p class="note">Com elementos: padrão da espécie tom sobre tom e um módulo grande em Verde das Mudas. Com foto: foto de uma coleção do Imaz salva no projeto (temas.md §3.7).</p>
         </div>
         <div class="panel">
           <h3>Receita gerada</h3>
           <p class="note">A IA entrevista a pessoa e grava este arquivo na raiz do projeto antes de construir telas.</p>
           <pre class="receita" id="receita"></pre>
           <div class="row"><button class="btn btn-outline btn-sm" id="copyReceita" type="button"><i data-lucide="copy"></i>Copiar receita</button></div>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>Espécie na área logada</h3>
+        <p class="note">A espécie acompanha o produto depois do login: canto da sidebar, faixa da página inicial e estados vazios. Sempre tom sobre tom e nunca atrás de tabelas, gráficos ou formulários.</p>
+        <div class="logado">
+          <div class="boas"><div class="band"><span id="boasPat"></span></div><span class="eyebrow" style="position:relative">Página inicial</span><h4>Bom dia, Ana</h4><p>3 terras pedem atenção hoje.</p></div>
+          <div class="vazio"><span class="mod" id="vazioMod"></span><b>Nenhuma terra nesta etapa</b><p>Mude o filtro de estado ou adicione uma terra.</p><button class="btn btn-tonal btn-sm" type="button"><i data-lucide="plus"></i>Adicionar terra</button></div>
         </div>
       </div>
     </section>
@@ -907,7 +950,17 @@ const ESP = {
   'chevron': {nome:'Folha em chevron', car:'direcional; nome a confirmar'},
 };
 const espSrc = e => (window.ESP_SRC && window.ESP_SRC[e]) || `../assets/especies/${e}.svg`;
-const PADRAO = {especie:'samambaiacu', tema:'mudas', superficie:'gelo', forma:'arredondada', fonte:'figtree'};
+const PADRAO = {especie:'samambaiacu', tema:'mudas', superficie:'gelo', sidebar:'clara', forma:'arredondada', fonte:'figtree', login:'elementos'};
+/* Matriz sidebar × tema × superfície (temas.md §3.6): devolve {nivel:'ok'|'warn'|'crit', msg} */
+function conferirCombinacao(t){
+  const nomes = {mudas:'Verde das Mudas', nascente:'Azul Nascente', ipe:'Roxo Ipê', mico:'Laranja Mico Leão'};
+  if(t.sidebar==='tema-forte' && t.tema==='mudas' && t.superficie==='gelo') return {nivel:'crit', msg:'Bloqueada: sidebar Verde das Mudas forte sobre área verde-gelo fica verde sobre verde, sem separação. Troque a superfície para creme ou branco, ou use a sidebar clara ou suave.'};
+  if(t.sidebar==='tema-forte' && t.tema==='mudas') return {nivel:'warn', msg:'Aviso: sidebar Verde das Mudas forte deixa a tela muito verde. Prefira a sidebar suave, ou confirme com a pessoa.'};
+  if(t.sidebar==='mata' && t.tema==='mudas' && t.superficie==='gelo') return {nivel:'warn', msg:'Aviso: sidebar Verde Mata + tema Mudas + superfície verde-gelo deixa a tela verde demais. Sugestão: superfície creme ou branco.'};
+  if(t.sidebar==='tema-forte' && t.tema==='mico') return {nivel:'warn', msg:'Aviso: laranja em área grande lembra o vermelho de alerta crítico. Use só em produto com poucos estados críticos, ou prefira a sidebar suave.'};
+  if(t.sidebar==='tema-forte' && t.tema==='nascente') return {nivel:'ok', msg:'Ok: com Azul Nascente forte, a sidebar usa um tom mais claro (#6DB3E6) para o texto Verde Mata passar no contraste.'};
+  return null;
+}
 const FONTE_TXT = {
   figtree:{nome:'Figtree', pesos:'quatro pesos (400, 500, 600 e 700)', w600:'SemiBold 600', w600n:'SemiBold', w500:'Medium'},
   'wix-display':{nome:'Wix Madefor Display', pesos:'dois pesos (Regular 400 e Bold 700); Medium vira Regular e SemiBold vira Bold', w600:'Bold 700', w600n:'Bold', w500:'Regular'},
@@ -920,23 +973,40 @@ document.getElementById('espGrid').innerHTML = Object.entries(ESP).map(([k,v])=>
 }).join('');
 function aplicarTema(){
   const r = document.documentElement;
-  ['tema','superficie','forma','fonte','especie'].forEach(k=>r.setAttribute('data-rg-'+k, tema[k]));
+  ['tema','superficie','sidebar','forma','fonte','especie'].forEach(k=>r.setAttribute('data-rg-'+k, tema[k]));
   document.querySelectorAll('[data-axis]').forEach(s=>{ s.value = tema[s.dataset.axis]; });
   document.querySelectorAll('.esp').forEach(b=>b.setAttribute('aria-pressed', b.dataset.esp===tema.especie));
-  document.getElementById('loginPat').style.setProperty('--src', `url('${espSrc(tema.especie)}')`);
+  const src = `url('${espSrc(tema.especie)}')`;
+  ['loginPat','loginCorner','sideEsp','boasPat','vazioMod'].forEach(id=>document.getElementById(id)?.style.setProperty('--src', src));
+  /* logotipo da sidebar: off-white só na sidebar Verde Mata */
+  const logo = document.getElementById('sideLogo');
+  if(logo){ const alvo = tema.sidebar==='mata' ? (window.LOGO_OFF || '../assets/logo/regreen-logo-offwhite.svg') : (window.LOGO_VERDE || '../assets/logo/regreen-logo-verde.svg'); if(logo.getAttribute('src')!==alvo) logo.setAttribute('src', alvo); }
+  /* login: elementos ou foto */
+  const lp = document.getElementById('loginPrev'); lp.dataset.var = tema.login;
+  document.querySelectorAll('[data-login]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.login===tema.login));
+  const foto = document.getElementById('loginFoto');
+  if(window.LOGIN_FOTO){ foto.classList.remove('vazia'); foto.style.backgroundImage = `url('${window.LOGIN_FOTO}')`; foto.textContent=''; }
+  else { foto.classList.add('vazia'); foto.textContent = 'Foto de uma coleção do Imaz, baixada e salva no projeto (public/brand/login.jpg).'; }
+  /* matriz de combinações */
+  const av = conferirCombinacao(tema), box = document.getElementById('tAviso');
+  if(av){ box.hidden=false; box.className='aviso '+av.nivel; box.innerHTML=`<i data-lucide="${av.nivel==='crit'?'circle-x':av.nivel==='warn'?'triangle-alert':'circle-check'}"></i><span>${av.msg}</span>`; icons(); }
+  else { box.hidden=true; box.innerHTML=''; }
   const f = FONTE_TXT[tema.fonte];
   document.querySelectorAll('[data-font-name]').forEach(el=>el.textContent=f.nome);
   document.querySelectorAll('[data-font-weights]').forEach(el=>el.textContent=f.pesos);
   document.querySelectorAll('[data-w600]').forEach(el=>el.textContent=f.w600);
   document.querySelectorAll('[data-w600n]').forEach(el=>el.textContent=f.w600n);
   document.querySelectorAll('[data-w500]').forEach(el=>el.textContent=f.w500);
-  document.getElementById('receita').textContent = JSON.stringify({produto:'Produto exemplo', versao_skill:'2.0', tema:tema.tema, especie:tema.especie, superficie:tema.superficie, forma:tema.forma, fonte:tema.fonte, densidade:'confortavel', telas:'multiplas', tela_principal:'operacional', login_imagem:null, definido_em:new Date().toISOString().slice(0,10)}, null, 2);
+  const receita = {produto:'Produto exemplo', versao_skill:'2.1', tema:tema.tema, especie:tema.especie, superficie:tema.superficie, sidebar:tema.sidebar, forma:tema.forma, fonte:tema.fonte, login:tema.login, login_imagem: tema.login==='foto' ? 'Imaz › Beauty Shots 2026 › … (salva em public/brand/login.jpg)' : null, densidade:'confortavel', telas:'multiplas', tela_principal:'operacional', definido_em:new Date().toISOString().slice(0,10)};
+  if(av && av.nivel==='warn') receita.avisos = [av.msg];
+  document.getElementById('receita').textContent = av && av.nivel==='crit' ? '// Combinação bloqueada: a receita não é gravada.\n// ' + av.msg : JSON.stringify(receita, null, 2);
   try{ localStorage.setItem('ds_tema', JSON.stringify(tema)); }catch{}
   placeThumbs(); document.fonts?.ready.then(placeThumbs);
 }
 document.querySelectorAll('[data-axis]').forEach(s=>s.addEventListener('change', ()=>{ tema[s.dataset.axis]=s.value; aplicarTema(); }));
 document.getElementById('espGrid').addEventListener('click', e=>{ const b=e.target.closest('.esp'); if(!b) return; tema.especie=b.dataset.esp; aplicarTema(); });
 document.getElementById('tReset').onclick = ()=>{ tema={...PADRAO}; aplicarTema(); };
+document.querySelectorAll('[data-login]').forEach(b=>b.addEventListener('click', ()=>{ tema.login=b.dataset.login; aplicarTema(); }));
 document.getElementById('copyReceita').onclick = ()=>{ const t=document.getElementById('receita').textContent; try{ navigator.clipboard.writeText(t).then(()=>toast('Receita copiada.'), ()=>toast('Selecione e copie a receita manualmente.')); }catch{ toast('Selecione e copie a receita manualmente.'); } };
 try{ const s=JSON.parse(localStorage.getItem('ds_tema')||'null'); if(s) tema={...PADRAO, ...s}; }catch{}
 aplicarTema();

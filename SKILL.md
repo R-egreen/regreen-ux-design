@@ -3,7 +3,7 @@ name: regreen-design
 description: Padrão de marca e diretrizes de design para interfaces web internas da re.green (React + Tailwind + shadcn/ui, apps no Skip e similares). Use ao criar, revisar ou refatorar qualquer tela, componente, tabela, gráfico, formulário, quadro kanban ou dashboard de um produto da re.green. Antes de construir o visual de um produto novo, entreviste a pessoa para definir o tema do produto.
 ---
 
-# Design de interfaces — re.green (v2.0)
+# Design de interfaces — re.green (v2.1)
 
 Fonte da verdade para interfaces web internas da re.green. Une a marca com regras de usabilidade para produtos de dados. Cada regra é curta e verificável.
 
@@ -13,9 +13,9 @@ Fonte da verdade para interfaces web internas da re.green. Une a marca com regra
 
 0. **Primeiro, o tema do produto.** Procure `regreen.tema.json` na raiz do projeto.
    - **Existe:** aplique a receita e siga. Não pergunte de novo.
-   - **Não existe e você vai construir ou redesenhar telas:** **pare e entreviste a pessoa antes de escrever código.** Faça as 10 perguntas de `references/temas.md` §1 numa única mensagem — produto, tamanho, tela principal, **espécie**, **cor de tema**, **superfície**, **forma**, **fonte**, login/imagens, densidade —, cada uma com as opções e a sua recomendação. Espere a resposta, mostre a receita, grave `regreen.tema.json` e só então construa. Não invente a receita nem siga com valores padrão sem resposta.
+   - **Não existe e você vai construir ou redesenhar telas:** **pare e entreviste a pessoa antes de escrever código.** Faça as 11 perguntas de `references/temas.md` §1 numa única mensagem — produto, tamanho, tela principal, **espécie**, **cor de tema**, **superfície**, **sidebar**, **forma**, **fonte**, **login (elementos ou foto)**, densidade —, cada uma com as opções e a sua recomendação. **Confira a matriz de combinações (§3.6): avise a pessoa quando sidebar + cor de tema + superfície tiver aviso (⚠) e não aceite combinação bloqueada (✗).** Espere a resposta, mostre a receita, grave `regreen.tema.json` e só então construa. Não invente a receita nem siga com valores padrão sem resposta.
    - Correção pontual em tela existente não exige entrevista.
-1. **Antes de escrever código de tela**, copie de `code/` para `src/regreen/`: `tokens.css`, **`temas.css`**, `tailwind.preset.ts`, `format.ts`, **`Logo.tsx`**, `especies.ts` e `brand-assets.ts` (e `LoginSplit.tsx` se o app tiver login). Aplique a receita no `<html>` com os atributos `data-rg-*`. Detalhes em `references/instalacao.md`.
+1. **Antes de escrever código de tela**, copie de `code/` para `src/regreen/`: `tokens.css`, **`temas.css`**, `tailwind.preset.ts`, `format.ts`, **`Logo.tsx`**, `especies.ts`, `Especie.tsx` e `brand-assets.ts` (e `LoginSplit.tsx` se o app tiver login). Aplique a receita no `<html>` com os atributos `data-rg-*`. Detalhes em `references/instalacao.md`.
 2. **Logotipo = componente `<Logo />` de `code/Logo.tsx`.** Ele traz o vetor oficial embutido no código: não precisa de PNG em `public/`, SharePoint nem internet. **Nunca** substitua o logotipo por "re.green" escrito em texto ou wordmark montado com fonte — isso não é desvio aceitável. Se precisar de outro formato, busque no SharePoint (`references/marca-e-cor.md` §2); se nada funcionar, pare e peça o arquivo.
 3. **Dimensione a estrutura pelo app:** uma tela → barra do topo simples, sem sidebar; duas ou mais telas → sidebar. Big numbers só em telas de acompanhamento (painel, visão geral), nunca em quadro, lista de trabalho, formulário ou detalhe.
 4. **Login é sempre meio a meio** (`code/LoginSplit.tsx`): foto do Imaz à esquerda (ou o padrão da espécie do produto, se ainda não houver foto) e formulário à direita. Nunca formulário solto no meio da tela.
@@ -52,7 +52,7 @@ Fonte da verdade para interfaces web internas da re.green. Une a marca com regra
 
 ## Essencial em uma página
 
-**Duas camadas.** O **núcleo** (status, contraste, escala, espaçamento, formatos, densidade, comportamento, logotipo) é igual em todos os produtos. A **expressão** varia por produto, só entre opções aprovadas: **espécie** (pau-brasil, samambaiaçu, orquídea, trepadeiras, chevron), **cor de tema** (Mudas, Azul Nascente, Roxo Ipê, Laranja Mico Leão), **superfície** (verde-gelo, creme, branco), **forma** (arredondada, contida) e **fonte** (Figtree, Wix Madefor Display, Arial). Nunca crie cor, fonte ou padrão fora dessas listas.
+**Duas camadas.** O **núcleo** (status, contraste, escala, espaçamento, formatos, densidade, comportamento, logotipo) é igual em todos os produtos. A **expressão** varia por produto, só entre opções aprovadas: **espécie** (pau-brasil, samambaiaçu, orquídea, trepadeiras, chevron), **cor de tema** (Mudas, Azul Nascente, Roxo Ipê, Laranja Mico Leão), **superfície** (verde-gelo, creme, branco), **sidebar** (clara, Verde Mata, tema suave, tema forte — com matriz de avisos), **forma** (arredondada, contida) e **fonte** (Figtree, Wix Madefor Display, Arial). Nunca crie cor, fonte ou padrão fora dessas listas.
 
 **Superfícies:** área de trabalho conforme o tema (verde-gelo `#F4F8F2` por padrão) · moldura (sidebar) em tom diferente da área de trabalho · cards, painéis e tabelas sempre brancos · `#EBF1E8` (raia do quadro, trilhos).
 
@@ -74,13 +74,15 @@ Fonte da verdade para interfaces web internas da re.green. Une a marca com regra
 
 **Dados:** padrão brasileiro (2.342,80 ha · R$ 1.000,00 · 27,8% · 05/11/2026), unidade visível, mediana e P90 com n para durações, entidade sempre "Nome (CÓDIGO)", todo total diz o que conta.
 
-**Navegação:** app de uma tela = barra do topo com logotipo e nome (`<Logo />`), sem sidebar; com duas ou mais telas, sidebar creme colapsável, nunca abas no topo; menu do avatar só com itens de conta; uma entidade, uma página; painéis fecham por X e Esc.
+**Navegação:** app de uma tela = barra do topo com logotipo e nome (`<Logo />`), sem sidebar; com duas ou mais telas, sidebar colapsável na variação do tema (clara, Verde Mata, tema suave ou tema forte), nunca abas no topo; menu do avatar só com itens de conta; uma entidade, uma página; painéis fecham por X e Esc.
 
 ## 17. Checklist de revisão (rode antes de entregar)
 
 **Tema do produto**
 - [ ] Existe `regreen.tema.json` e ele veio de uma entrevista respondida pela pessoa (não inventado)
 - [ ] Atributos `data-rg-*` no `<html>` iguais à receita; nenhuma cor, fonte ou raio fora das opções do `temas.md`
+- [ ] Combinação sidebar × tema × superfície conferida na matriz (§3.6); avisos ⚠ aceitos pela pessoa e registrados na receita
+- [ ] Login na variação da receita (elementos ou foto salva no projeto, nunca link do Imaz); espécie presente na área logada (sidebar, boas-vindas ou estados vazios)
 - [ ] Receita registrada (ou linha proposta) em `references/temas.md` §5, sem repetir espécie + cor de outro produto
 
 **Marca**
@@ -135,7 +137,9 @@ Fonte da verdade para interfaces web internas da re.green. Une a marca com regra
 | Funcionalidade no menu do avatar | Item na sidebar ou na página da entidade |
 | Sombra preta/dura, card dentro de card | `shadow-card` verde-difusa; bloco `rg-sunken` dentro do card |
 | Zebra e cabeçalho verde escuro em tabela | Fios horizontais, cabeçalho eyebrow |
-| Sidebar, chip ativo ou segmentado em Verde Mata cheio | Sidebar creme; chip branco elevado; filtro aplicado em `rg-mudas-10` |
+| Chip ativo ou segmentado em Verde Mata cheio | Chip branco elevado; filtro aplicado em `tema-tint` |
+| Sidebar colorida inventada, texto branco sobre a cor do tema, ou combinação ✗ da matriz | Uma das 4 variações de sidebar (`temas.md` §3.6), avisando a pessoa nas combinações ⚠ |
+| Espécie atrás de tabela, gráfico, mapa ou formulário, ou mais de uma região decorada por tela | Espécie na sidebar, no cabeçalho de boas-vindas e em estados vazios (`temas.md` §3.1) |
 | Título e texto em Verde Mata | `rg-ink` / `rg-ink-muted`; Verde Mata pontual |
 | `zoom` global para "caber mais" | Escala de tipo e densidade Compacto |
 | `:focus-visible { outline: none }` | Anel de 2px `rg-mata` |

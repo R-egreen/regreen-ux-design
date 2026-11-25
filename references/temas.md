@@ -6,7 +6,7 @@ Os produtos da re.green **não devem ficar iguais**, mas também não podem perd
 | Camada | O que contém | Varia por produto? |
 |---|---|---|
 | **Núcleo** | Acessibilidade e contraste, cores de status, escala de tipo e espaçamento, formatos pt-BR, densidade e "exceção primeiro", comportamento de componentes, rolagem, movimento, logotipo, checklist e "Não faça" | **Nunca.** É o que impede anti-padrões |
-| **Expressão** | Espécie (identidade gráfica), cor de tema, superfície, forma, fonte, imagens | **Sim**, escolhida por produto entre opções já aprovadas |
+| **Expressão** | Espécie (identidade gráfica), cor de tema, superfície, sidebar, forma, fonte, login (elementos ou foto) | **Sim**, escolhida por produto entre opções já aprovadas |
 
 A combinação das escolhas de expressão é a **receita** do produto. Ela fica gravada no projeto e no registro abaixo, para que dois produtos não fiquem iguais.
 
@@ -27,12 +27,13 @@ A combinação das escolhas de expressão é a **receita** do produto. Ela fica 
 4. **Espécie** — Qual espécie será a identidade do produto? Pau-brasil · Samambaiaçu · Orquídea · Trepadeiras · Folha em chevron. *(aparece como padrão no login, nos estados vazios e no ícone do app; informe quais já estão em uso no registro e recomende uma livre)*
 5. **Cor de tema** — Verde das Mudas · Azul Nascente · Roxo Ipê · Laranja Mico Leão. *(recomende uma que não esteja em uso por produto parecido)*
 6. **Superfície** — Verde-gelo (padrão, mais neutro) · Creme/Branco Solar (mais quente) · Branco (mais clínico, bom para muita tabela)?
-7. **Forma** — Arredondada (cantos 16px, mais acolhedora) · Contida (cantos 8px, mais sóbria e densa)?
-8. **Fonte** — Figtree (padrão, melhor leitura em tela) · Wix Madefor Display (mais identidade de marca) · Arial (neutra, igual aos documentos do Office)? Mostre os prós e contras da §3.5.
-9. **Login e imagens** — O produto tem login? Quer foto de qual coleção do Imaz (§4) ou o padrão da espécie?
-10. **Densidade** — As listas começam em Confortável (padrão) ou Compacto?
+7. **Sidebar** *(só se houver várias telas)* — Clara (padrão) · Verde Mata · Cor do tema suave · Cor do tema forte? **Confira a matriz da §3.6 antes de responder: se a combinação com a cor de tema e a superfície tiver aviso, diga o porquê e ofereça a alternativa; se for bloqueada, não aceite.**
+8. **Forma** — Arredondada (cantos 16px, mais acolhedora) · Contida (cantos 8px, mais sóbria e densa)?
+9. **Fonte** — Figtree (padrão, melhor leitura em tela) · Wix Madefor Display (mais identidade de marca) · Arial (neutra, igual aos documentos do Office)? Mostre os prós e contras da §3.5.
+10. **Login** — O produto tem login? Variação **com elementos** (padrão da espécie) ou **com foto** (de qual coleção do Imaz, §4)?
+11. **Densidade** — As listas começam em Confortável (padrão) ou Compacto?
 
-Se a pessoa responder "tanto faz" para algum item, use a recomendação e diga qual escolheu.
+Se a pessoa responder "tanto faz" para algum item, use a recomendação e diga qual escolheu. **Depois de todas as respostas, confira de novo a matriz da §3.6 com a receita completa** (sidebar × cor de tema × superfície) e avise antes de gravar.
 
 ### Depois das respostas
 
@@ -45,23 +46,26 @@ Se a pessoa responder "tanto faz" para algum item, use a recomendação e diga q
      "tema": "nascente",
      "especie": "samambaiacu",
      "superficie": "gelo",
+     "sidebar": "mata",
      "forma": "arredondada",
      "fonte": "figtree",
      "densidade": "confortavel",
      "telas": "multiplas",
      "tela_principal": "operacional",
-     "login_imagem": "Imaz › Beauty Shots 2026 › Ipê",
+     "login": "foto",
+     "login_imagem": "Imaz › Beauty Shots 2026 › Ipê (salva em public/brand/login.jpg)",
      "definido_em": "2026-11-23"
    }
    ```
-3. Aplique no `<html>`: `data-rg-tema`, `data-rg-superficie`, `data-rg-forma`, `data-rg-fonte`, `data-rg-especie` (ver `code/temas.css`).
+3. Aplique no `<html>`: `data-rg-tema`, `data-rg-superficie`, `data-rg-sidebar`, `data-rg-forma`, `data-rg-fonte`, `data-rg-especie` (ver `code/temas.css`).
 4. Peça à pessoa para registrar a receita na tabela do §5 (ou proponha a linha para ela colar).
 
 ## 2. O que cada escolha controla
 
 | Eixo | Controla | Não controla (núcleo) |
 |---|---|---|
-| **Espécie** | Padrão do painel de login sem foto, ilustração de estados vazios, ícone/favicon do app | Logotipo (é sempre o mesmo), ícones de interface (Lucide) |
+| **Espécie** | Login com elementos, padrão e canto da sidebar, cabeçalho de boas-vindas, estados vazios, telas de sem acesso/erro, ícone/favicon do app | Logotipo (é sempre o mesmo), ícones de interface (Lucide), área de dados |
+| **Sidebar** | Fundo, texto, item ativo e padrão da sidebar | Estrutura (itens, larguras, recolher) e regras de navegação |
 | **Cor de tema** | Marcador do item ativo, eyebrow, botão tonal, filtro aplicado, linha selecionada, série 2 de gráfico | Botão primário (sempre Verde Mata), links, número de KPI, cores de status |
 | **Superfície** | Fundo da área de trabalho e da moldura (sidebar) | Cards e painéis (sempre brancos) |
 | **Forma** | Raios de contêiner, card, campo e bloco interno | Pílulas (botões, tags, chips são sempre pílula) |
@@ -81,7 +85,22 @@ Módulos de uma cor só, em `code/especies.ts` e `assets/especies/`. Cores permi
 | Trepadeiras | `trepadeira` | Folhas recortadas em arco — energético, bom para crescimento e comercial |
 | Folha em chevron | `chevron` | Folhas em V empilhadas — direcional; nome a confirmar com Marketing |
 
-Uso: padrão repetido (máscara com `mask-repeat: space`) **tom sobre tom** em Verde Mata 700 sobre Verde Mata no login; um módulo isolado de 48–64px em estados vazios. Decoração, nunca contêiner, **nunca atrás de dados**.
+**A espécie não é só do login: ela acompanha o produto na área logada.** Componentes prontos em `code/Especie.tsx` (`PadraoEspecie`, `ModuloEspecie`, `CantoEspecie`).
+
+| Lugar | Como | Componente |
+|---|---|---|
+| **Login com elementos** | Padrão tom sobre tom em Verde Mata 700 sobre Verde Mata + um módulo grande em Verde das Mudas saindo pelo canto | `LoginSplit variante="elementos"` |
+| **Sidebar** | Um módulo grande cortado no canto inferior, tom sobre tom (`--rg-sidebar-pattern`), atrás do rodapé da sidebar | `CantoEspecie cor="var(--rg-sidebar-pattern)"` |
+| **Cabeçalho de boas-vindas / home** | Faixa no topo da página inicial com o padrão tom sobre tom (no máximo 160px de altura), título por cima | `PadraoEspecie cor="var(--rg-tema-tint)"` |
+| **Estados vazios** | Um módulo isolado de 48–64px em Verde das Mudas acima da mensagem | `ModuloEspecie` |
+| **Sem acesso, erro, página não encontrada, onboarding** | Módulo grande no canto do card | `CantoEspecie` |
+| **Ícone do app / favicon** | Módulo em Verde das Mudas sobre quadrado Verde Mata | — |
+
+Regras:
+- **No máximo uma região decorada por tela** (além da sidebar).
+- **Sempre tom sobre tom** (contraste do padrão com o fundo abaixo de 1,3:1), exceto o módulo grande do login e o de estados vazios, que podem ser Verde das Mudas.
+- **Nunca atrás ou dentro de dados**: tabela, gráfico, mapa, quadro kanban, formulário, card de KPI. Em telas operacionais, a espécie só aparece na sidebar e em estados vazios.
+- Decoração, nunca contêiner nem botão; `aria-hidden`, sem animação.
 
 ### 3.2 Cor de tema
 
@@ -113,6 +132,43 @@ Uso: padrão repetido (máscara com `mask-repeat: space`) **tom sobre tom** em V
 | `figtree` (padrão) | Melhor leitura em 12–14px; 4 pesos dão hierarquia fina; números alinham bem | Não é fonte da marca; muito usada em produtos de tecnologia |
 | `wix-display` | Da família da marca; títulos e números com identidade | Desenhada para tamanhos grandes: em texto pequeno cansa mais; só Regular e Bold |
 | `arial` | Já instalada em todo lugar; igual aos documentos do Office; carrega na hora | Visual datado e genérico; só Regular e Bold, hierarquia "tudo ou nada" |
+
+### 3.6 Sidebar e combinações com aviso
+
+Só para apps com duas ou mais telas. A variação muda o fundo, o texto, o item ativo e o padrão da espécie (`data-rg-sidebar` em `code/temas.css`).
+
+| Variação | Chave | Fundo | Texto | Item ativo |
+|---|---|---|---|---|
+| Clara (padrão) | `clara` | Moldura da superfície (creme ou branco) | Tinta secundária | Chip branco, texto Verde Mata, marcador na cor de tema |
+| Verde Mata | `mata` | `#003714` | Creme 80% (8,35:1) | Fundo Verde Mata 700, texto branco, marcador na cor de tema |
+| Cor do tema suave | `tema-suave` | Fundo claro do tema | Tinta secundária (≥ 5,28:1) | Chip branco, marcador na tinta do tema |
+| Cor do tema forte | `tema-forte` | Cor do tema cheia (Nascente usa `#6DB3E6`) | Verde Mata (≥ 5,85:1) | Chip branco, marcador Verde Mata |
+
+**Matriz sidebar × cor de tema** (✓ liberado · ⚠ avisar a pessoa e oferecer alternativa · ✗ bloqueado):
+
+| Sidebar ↓ / Tema → | Mudas | Nascente | Ipê | Mico Leão |
+|---|---|---|---|---|
+| Clara | ✓ | ✓ | ✓ | ✓ |
+| Tema suave | ✓ | ✓ | ✓ | ✓ |
+| Verde Mata | ⚠ com superfície verde-gelo (tela verde demais) · ✓ com creme ou branco | ✓ | ✓ | ✓ |
+| Tema forte | ✗ com superfície verde-gelo (verde sobre verde, sem separação) · ⚠ com creme ou branco (muito verde) | ✓ | ✓ | ⚠ laranja em área grande lembra alerta crítico (Bromélia); use só em produto com poucos estados críticos |
+
+Regras gerais (valem para qualquer combinação):
+- ✗ **Texto branco sobre a cor do tema** em qualquer variação (nenhuma cor de tema passa no contraste com branco).
+- ✗ **Sidebar e área de trabalho com o mesmo fundo** (a sidebar some): Clara já resolve isso trocando para branco quando a superfície é creme.
+- ⚠ **Sidebar forte + login com elementos + muitos big numbers** na mesma app: muita cor de marca; prefira sidebar suave ou clara.
+- A sidebar colorida não muda o resto da tela: botão primário continua Verde Mata, cards continuam brancos e status continuam com as cores próprias.
+
+**Como avisar (IA):** ao detectar ⚠, diga em uma frase o problema e ofereça a alternativa mais próxima (ex.: "Sidebar Verde Mata com tema Mudas e superfície verde-gelo deixa a tela verde demais. Sugiro a superfície creme ou a sidebar clara. Quer manter assim mesmo?"). Grave a escolha só depois da resposta, e registre o aviso aceito no campo `"avisos"` da receita. Ao detectar ✗, não aplique: explique e peça outra escolha.
+
+### 3.7 Login
+
+| Variação | Chave | Quando |
+|---|---|---|
+| Com elementos | `elementos` | Padrão. Não depende de foto; reforça a espécie do produto |
+| Com foto | `foto` | Quando houver foto escolhida do Imaz **já salva no projeto** (`public/brand/`). Nunca o link do Imaz: ele expira em 1 hora |
+
+As duas usam `code/LoginSplit.tsx` (prop `variante`). Sem foto disponível, a variação "foto" cai automaticamente para "elementos".
 
 ## 4. Imagens (coleções do Imaz)
 
@@ -152,8 +208,8 @@ Como usar:
 
 Cada produto com receita entra aqui. Antes de recomendar espécie e cor na entrevista, a IA consulta esta tabela e **evita repetir a mesma combinação de espécie + cor de tema**.
 
-| Produto | Espécie | Tema | Superfície | Forma | Fonte | Definido em |
-|---|---|---|---|---|---|---|
-| *(nenhum produto registrado ainda)* | | | | | | |
+| Produto | Espécie | Tema | Superfície | Sidebar | Forma | Fonte | Login | Definido em |
+|---|---|---|---|---|---|---|---|---|
+| *(nenhum produto registrado ainda)* | | | | | | | | |
 
 Para registrar: adicione uma linha aqui (commit no repositório da skill) com a receita do `regreen.tema.json` do produto.

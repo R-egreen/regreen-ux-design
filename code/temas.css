@@ -73,3 +73,64 @@
   --rg-font-ui: Arial, 'Helvetica Neue', Helvetica, sans-serif;
   --rg-fw-500: 400; --rg-fw-600: 700;
 }
+
+/* ---------- Sidebar (só em apps com duas ou mais telas) ----------
+   clara (padrão) | mata | tema-suave | tema-forte
+   Combinações com aviso ou bloqueio: references/temas.md §3.6. A IA deve avisar a pessoa
+   antes de aplicar uma combinação marcada com aviso e não aplicar uma bloqueada. */
+:root {
+  --rg-sidebar-bg: var(--rg-bg-chrome);
+  --rg-sidebar-fg: var(--rg-ink-muted);        /* itens inativos */
+  --rg-sidebar-fg-strong: var(--rg-ink);       /* hover */
+  --rg-sidebar-label: var(--rg-ink-muted);     /* rótulos de grupo */
+  --rg-sidebar-hover: var(--rg-creme-600);
+  --rg-sidebar-active-bg: #ffffff;
+  --rg-sidebar-active-fg: var(--rg-mata);
+  --rg-sidebar-marker: var(--rg-tema);
+  --rg-sidebar-line: var(--rg-hairline);
+  --rg-sidebar-logo: var(--rg-mata);           /* <Logo variant="current" /> herda esta cor */
+  --rg-sidebar-focus: var(--rg-mata);
+  --rg-sidebar-pattern: color-mix(in srgb, var(--rg-mata) 5%, var(--rg-sidebar-bg)); /* padrão da espécie, tom sobre tom */
+}
+:root[data-rg-sidebar='mata'] {
+  --rg-sidebar-bg: var(--rg-mata);
+  --rg-sidebar-fg: rgba(252, 242, 235, 0.8);   /* 8,35:1 */
+  --rg-sidebar-fg-strong: var(--rg-creme);
+  --rg-sidebar-label: rgba(252, 242, 235, 0.72);
+  --rg-sidebar-hover: var(--rg-mata-700);
+  --rg-sidebar-active-bg: var(--rg-mata-700);
+  --rg-sidebar-active-fg: #ffffff;             /* 10,4:1 */
+  --rg-sidebar-marker: var(--rg-tema);         /* ≥ 3:1 com as 4 cores */
+  --rg-sidebar-line: rgba(252, 242, 235, 0.14);
+  --rg-sidebar-logo: var(--rg-creme);
+  --rg-sidebar-focus: var(--rg-mudas);
+  --rg-sidebar-pattern: var(--rg-mata-700);
+}
+:root[data-rg-sidebar='tema-suave'] {
+  --rg-sidebar-bg: var(--rg-tema-tint);
+  --rg-sidebar-fg: var(--rg-ink-muted);        /* ≥ 5,28:1 em todos os tints */
+  --rg-sidebar-fg-strong: var(--rg-ink);
+  --rg-sidebar-label: var(--rg-tema-ink);
+  --rg-sidebar-hover: color-mix(in srgb, var(--rg-tema) 14%, var(--rg-tema-tint));
+  --rg-sidebar-active-bg: #ffffff;
+  --rg-sidebar-active-fg: var(--rg-mata);
+  --rg-sidebar-marker: var(--rg-tema-ink);
+  --rg-sidebar-line: rgba(16, 56, 29, 0.10);
+  --rg-sidebar-logo: var(--rg-mata);
+  --rg-sidebar-pattern: color-mix(in srgb, var(--rg-tema) 12%, var(--rg-tema-tint));
+}
+:root[data-rg-sidebar='tema-forte'] {
+  --rg-sidebar-bg: var(--rg-tema);
+  --rg-sidebar-fg: var(--rg-mata);             /* Mata sobre a cor cheia: ≥ 5,85:1 */
+  --rg-sidebar-fg-strong: var(--rg-mata);
+  --rg-sidebar-label: var(--rg-mata);
+  --rg-sidebar-hover: rgba(255, 255, 255, 0.35);
+  --rg-sidebar-active-bg: #ffffff;
+  --rg-sidebar-active-fg: var(--rg-mata);
+  --rg-sidebar-marker: var(--rg-mata);
+  --rg-sidebar-line: rgba(0, 55, 20, 0.18);
+  --rg-sidebar-logo: var(--rg-mata);
+  --rg-sidebar-pattern: color-mix(in srgb, var(--rg-mata) 10%, var(--rg-sidebar-bg));
+}
+/* Azul Nascente cheio dá 4,46:1 com Verde Mata (não passa): a sidebar usa um tom mais claro (5,94:1). */
+:root[data-rg-sidebar='tema-forte'][data-rg-tema='nascente'] { --rg-sidebar-bg: #6db3e6; }

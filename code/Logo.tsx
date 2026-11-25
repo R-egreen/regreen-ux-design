@@ -4,6 +4,7 @@
    Copie para src/regreen/Logo.tsx e use: <Logo className="h-6 w-auto" />
    - variant="verde" (padrão): fundo claro (barra do topo, sidebar creme, login)
    - variant="offwhite": só sobre Verde Mata ou foto escura
+   - variant="current": herda a cor do texto (na sidebar: className="text-sidebar-logo")
    Não altere cores, proporção nem recorte; não escreva "re.green" em texto no lugar deste componente. */
 import type { SVGProps } from 'react'
 
@@ -18,7 +19,7 @@ const PATHS = [
   'M1484.2,385.5h-34.3V195.4h34.3v80.8c0-17.3,3.4-31.5,10.3-42.7c6.9-11.2,15-20.1,24.6-26.7 c9.5-6.6,19.6-11.2,30.1-13.7c10.5-2.5,19.5-3.8,26.9-3.8c7.1,0,15.7,0.8,25.9,2.5c10.2,1.7,19.9,5.4,29.3,11.2 c9.4,5.8,17.5,14.4,24.2,25.7c6.7,11.3,10.1,26.5,10.1,45.5v111.2h-34.3V283.4c0-10.7-1.7-19.9-5-27.6 c-3.3-7.7-7.7-14.2-13.3-19.2c-5.6-5.1-12.3-8.9-20.2-11.4c-7.9-2.5-16.4-3.8-25.5-3.8c-9.4,0-19,1.2-29,3.6 c-9.9,2.4-18.9,6.2-26.9,11.2c-8,5.1-14.5,11.6-19.6,19.4c-5.1,7.9-7.6,17.1-7.6,27.8V385.5z',
 ] as const
 
-const CORES = { verde: '#003714', offwhite: '#FCF2EB' } as const
+const CORES = { verde: '#003714', offwhite: '#FCF2EB', current: 'currentColor' } as const
 
 type LogoProps = Omit<SVGProps<SVGSVGElement>, 'children'> & { variant?: keyof typeof CORES; title?: string }
 
